@@ -1,0 +1,71 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/widgets/error_retry_view.dart';
+import '../cubit/study_hub_cubit.dart';
+import '../cubit/study_hub_state.dart';
+import '../cubit/summary_cubit.dart';
+import '../widgets/flashcards_tab.dart';
+import '../widgets/quiz_tab.dart';
+import '../widgets/summary_tab.dart';
+
+class StudyHubView extends StatelessWidget {
+  const StudyHubView({
+    super.key,
+    required this.subjectId,
+    required this.noteId,
+  });
+
+  final String subjectId;
+  final String noteId;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<StudyHubCubit, StudyHubState>(
+      listenWhen: (previous, current) =>
+          current.status == StudyHubStatus.success,
+      // Show a saved summary at once (AC4), without calling the AI.
+      listener: (context, state) =>
+          context.read<SummaryCubit>().show(state.note!),
+      builder: (context, state) {
+        final note = state.note;
+        if (state.status == StudyHubStatus.success && note != null) {
+          return DefaultTabController(
+            length: 3,
+            child: Scaffold(
+              appBar: AppBar(
+                title: Text(note.title),
+                bottom: const TabBar(
+                  tabs: [
+                    Tab(text: 'Summary'),
+                    Tab(text: 'Quiz'),
+                    Tab(text: 'Flashcards'),
+                  ],
+                ),
+              ),
+              body: TabBarView(
+                children: [
+                  SummaryTab(note: note),
+                  QuizTab(note: note),
+                  FlashcardsTab(note: note),
+                ],
+              ),
+            ),
+          );
+        }
+        return Scaffold(
+          appBar: AppBar(title: const Text('Study')),
+          body: state.status == StudyHubStatus.failure
+              ? ErrorRetryView(
+                  message: state.errorMessage ?? '',
+                  onRetry: () => context.read<StudyHubCubit>().load(
+                        subjectId: subjectId,
+                        noteId: noteId,
+                      ),
+                )
+              : const Center(child: CircularProgressIndicator()),
+        );
+      },
+    );
+  }
+}

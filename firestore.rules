@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// StudyBuddy — each signed-in user can only read and write their own data
+// under users/{uid}/... (docs/architecture.md § 8). Everything else is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
