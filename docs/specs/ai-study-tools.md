@@ -23,7 +23,7 @@ Turn a passive note into active revision: a short summary to re-read, a quiz to 
 - [x] **AC2** — Given the note content is shorter than 200 characters, the *Generate* buttons are disabled with the hint "Write at least 200 characters to use AI tools".
 
 **Summary (F3.1, F3.4)**
-- [ ] **AC3** — When I tap *Generate summary*, I see a loading state, then a summary of 3–6 bullet points in the note's language, which is saved to `summary` and `summaryUpdatedAt`.
+- [x] **AC3** — When I tap *Generate summary*, I see a loading state, then a summary of 3–6 bullet points in the note's language, which is saved to `summary` and `summaryUpdatedAt`.
 - [x] **AC4** — Given a saved summary exists, it is shown immediately when I open the tab, with its date and a *Regenerate* button.
 - [x] **AC5** — Given the note was edited after the summary (`updatedAt > summaryUpdatedAt`), I see "Your note changed since this summary".
 
@@ -33,7 +33,7 @@ Turn a passive note into active revision: a short summary to re-read, a quiz to 
 - [x] **AC8** — At the end I see my score (x/5) and can *Retry same quiz* or *New quiz*.
 
 **Flashcards (F3.3)** — Should
-- [ ] **AC9** — When I tap *Generate flashcards*, I get 8 cards (front: question or term, back: answer, ≤ 30 words).
+- [x] **AC9** — When I tap *Generate flashcards*, I get 8 cards (front: question or term, back: answer, ≤ 30 words).
 - [x] **AC10** — Tapping a card flips it; swiping moves to the next; a counter shows `3 / 8`.
 
 **All tools**
