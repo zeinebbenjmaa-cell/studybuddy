@@ -25,12 +25,12 @@ Each student has a private account so their subjects and notes are theirs only, 
 - [x] **AC3** — Given an invalid field, when I submit, then the field shows its error and no network call is made.
 
 **Sign in (`/login`)**
-- [ ] **AC4** — Given correct credentials, when I tap *Sign in*, then I land on `/subjects`.
+- [x] **AC4** — Given correct credentials, when I tap *Sign in*, then I land on `/subjects`.
 - [ ] **AC5** — Given wrong credentials, then I see "Wrong email or password" (never which one is wrong).
 - [x] **AC6** — While signing in, the button shows a progress indicator and is disabled.
 
 **Session**
-- [ ] **AC7** — Given I was signed in, when I restart the app, then I open on `/subjects` without seeing `/login`.
+- [x] **AC7** — Given I was signed in, when I restart the app, then I open on `/subjects` without seeing `/login`.
 - [x] **AC8** — Given I'm signed out, when I open any protected route, then I'm redirected to `/login`.
 
 **Forgot password (`/forgot-password`)** — Should
