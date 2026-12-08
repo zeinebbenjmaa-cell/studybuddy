@@ -101,6 +101,15 @@ class NoteEditorCubit extends Cubit<NoteEditorState> {
           errorMessage: f.message,
         ),
       );
+    } catch (_) {
+      // Safety net: an unexpected error must never leave Save spinning.
+      if (isClosed) return;
+      emit(
+        state.copyWith(
+          status: NoteEditorStatus.failure,
+          errorMessage: 'Something went wrong. Try again.',
+        ),
+      );
     }
   }
 }

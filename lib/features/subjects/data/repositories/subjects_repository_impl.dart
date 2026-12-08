@@ -98,7 +98,10 @@ class SubjectsRepositoryImpl implements SubjectsRepository {
   /// once the write is queued offline.
   Future<void> _write(Future<Object?> Function() write) async {
     try {
-      await write().timeout(_queuedAfter, onTimeout: () => null);
+      // `add` returns Future<DocumentReference>: drop its value first, or
+      // the `onTimeout` callback fails a runtime type check.
+      final Future<void> done = write().then((_) {});
+      await done.timeout(_queuedAfter, onTimeout: () {});
     } on FirebaseException catch (e) {
       throw _mapException(e);
     }
