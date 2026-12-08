@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | ID | F1 |
-| Status | In progress |
+| Status | Done |
 | Depends on | none |
 
 ## 1. Goal
@@ -20,13 +20,13 @@ Each student has a private account so their subjects and notes are theirs only, 
 ## 3. Acceptance criteria
 
 **Register (`/register`)**
-- [ ] **AC1** — Given valid name (2–40 chars), email and password (≥ 8 chars) and matching confirmation, when I tap *Create account*, then an account is created, `users/{uid}` is written with `displayName`, `email`, `createdAt`, and I land on `/subjects`.
-- [ ] **AC2** — Given an email already in use, when I submit, then I see "This email is already used" and stay on the page.
+- [x] **AC1** — Given valid name (2–40 chars), email and password (≥ 8 chars) and matching confirmation, when I tap *Create account*, then an account is created, `users/{uid}` is written with `displayName`, `email`, `createdAt`, and I land on `/subjects`.
+- [x] **AC2** — Given an email already in use, when I submit, then I see "This email is already used" and stay on the page.
 - [x] **AC3** — Given an invalid field, when I submit, then the field shows its error and no network call is made.
 
 **Sign in (`/login`)**
 - [x] **AC4** — Given correct credentials, when I tap *Sign in*, then I land on `/subjects`.
-- [ ] **AC5** — Given wrong credentials, then I see "Wrong email or password" (never which one is wrong).
+- [x] **AC5** — Given wrong credentials, then I see "Wrong email or password" (never which one is wrong).
 - [x] **AC6** — While signing in, the button shows a progress indicator and is disabled.
 
 **Session**

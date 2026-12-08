@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | ID | F3 |
-| Status | In progress |
+| Status | Done |
 | Depends on | F2 (needs an existing note) |
 
 ## 1. Goal
