@@ -35,12 +35,30 @@ class StudyHubView extends StatelessWidget {
             child: Scaffold(
               appBar: AppBar(
                 title: Text(note.title),
-                bottom: const TabBar(
-                  tabs: [
-                    Tab(text: 'Summary'),
-                    Tab(text: 'Quiz'),
-                    Tab(text: 'Flashcards'),
-                  ],
+                bottom: const PreferredSize(
+                  preferredSize: Size.fromHeight(64),
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
+                    child: TabBar(
+                      tabs: [
+                        Tab(
+                          text: 'Summary',
+                          icon: Icon(Icons.lightbulb_outline_rounded),
+                          iconMargin: EdgeInsets.zero,
+                        ),
+                        Tab(
+                          text: 'Quiz',
+                          icon: Icon(Icons.extension_outlined),
+                          iconMargin: EdgeInsets.zero,
+                        ),
+                        Tab(
+                          text: 'Flashcards',
+                          icon: Icon(Icons.style_outlined),
+                          iconMargin: EdgeInsets.zero,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
               body: TabBarView(

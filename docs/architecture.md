@@ -138,10 +138,15 @@ users/{uid}
   displayName: string
   email: string
   createdAt: timestamp
+  themeColor: int?        (ARGB, F4)
+  themeMode: string?      (light | dark | system, F4)
+  photo: string?          (base64 JPEG ≤ 400 px, F4)
+  banner: string?         (base64 JPEG ≤ 1200×500 px, F4)
 
 users/{uid}/subjects/{subjectId}
   name: string            (1–40 chars)
   colorValue: int         (ARGB)
+  cover: string?          (base64 JPEG ≤ 400 px, F4)
   createdAt: timestamp
 
 users/{uid}/subjects/{subjectId}/notes/{noteId}

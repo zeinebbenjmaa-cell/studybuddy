@@ -85,12 +85,18 @@ class StudyAiRepositoryImpl implements StudyAiRepository {
     try {
       final response = await model.generateContent([Content.text(prompt)]);
       return response.text;
-    } on QuotaExceeded {
-      throw const AiFailure('AI is busy right now. Try again later.');
-    } on ServerException {
-      throw const AiFailure('AI is busy right now. Try again later.');
-    } on Exception {
-      throw const AiFailure(StudyAiParser.invalidAnswer);
+    } catch (error) {
+      // Every error, expected or not, becomes an AiFailure so the tab
+      // shows Retry instead of staying on loading (F3 AC11).
+      throw failureFor(error);
     }
   }
+
+  /// The user-facing failure for an error thrown while calling the model.
+  static AiFailure failureFor(Object error) => switch (error) {
+        QuotaExceeded() ||
+        ServerException() =>
+          const AiFailure('AI is busy right now. Try again later.'),
+        _ => const AiFailure(StudyAiParser.invalidAnswer),
+      };
 }

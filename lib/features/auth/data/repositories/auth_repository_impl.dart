@@ -7,10 +7,18 @@ import '../../domain/repositories/auth_repository.dart';
 import '../models/app_user_model.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
-  AuthRepositoryImpl(this._auth, this._firestore);
+  AuthRepositoryImpl(
+    this._auth,
+    this._firestore, {
+    this.queuedAfter = const Duration(seconds: 5),
+  });
 
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
+
+  /// How long to wait for a Firestore write before treating it as queued
+  /// offline. Shorter in tests.
+  final Duration queuedAfter;
 
   /// True while [register] runs, so the router doesn't navigate before the
   /// `users/{uid}` profile exists.
@@ -71,6 +79,13 @@ class AuthRepositoryImpl implements AuthRepository {
         try {
           await _createProfile(user, model);
         } on Exception {
+          // No half-created account: remove it so the email can be used
+          // again, then sign out (F1 § 7).
+          try {
+            await user.delete();
+          } on Exception {
+            // Best effort: signing out below still leaves no session.
+          }
           await _auth.signOut();
           throw const AuthFailure(
             "We couldn't create your profile. Try again.",
@@ -110,7 +125,12 @@ class AuthRepositoryImpl implements AuthRepository {
     final user = _auth.currentUser;
     if (user == null) throw const AuthFailure('You are signed out.');
     try {
-      await _users.doc(user.uid).update({'displayName': displayName});
+      // Offline, Firestore queues the write and its future only completes
+      // once the server confirms it: stop waiting after a delay (as in F2).
+      await _users.doc(user.uid).update({'displayName': displayName}).timeout(
+        queuedAfter,
+        onTimeout: () {},
+      );
       await user.updateDisplayName(displayName);
       await user.reload();
       return AppUser(

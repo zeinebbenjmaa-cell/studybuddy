@@ -4,6 +4,13 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/appearance/data/repositories/appearance_repository_impl.dart';
+import '../../features/appearance/domain/repositories/appearance_repository.dart';
+import '../../features/appearance/domain/usecases/save_theme.dart';
+import '../../features/appearance/domain/usecases/set_home_banner.dart';
+import '../../features/appearance/domain/usecases/set_profile_photo.dart';
+import '../../features/appearance/domain/usecases/watch_appearance.dart';
+import '../../features/appearance/presentation/cubit/appearance_cubit.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/domain/usecases/get_current_user.dart';
@@ -41,6 +48,7 @@ import '../../features/subjects/domain/repositories/subjects_repository.dart';
 import '../../features/subjects/domain/usecases/create_subject.dart';
 import '../../features/subjects/domain/usecases/delete_subject.dart';
 import '../../features/subjects/domain/usecases/rename_subject.dart';
+import '../../features/subjects/domain/usecases/set_subject_cover.dart';
 import '../../features/subjects/domain/usecases/watch_subjects.dart';
 import '../../features/subjects/presentation/cubit/subjects_cubit.dart';
 import '../router/app_router.dart';
@@ -82,7 +90,10 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton(() => CreateSubject(sl()));
   sl.registerLazySingleton(() => RenameSubject(sl()));
   sl.registerLazySingleton(() => DeleteSubject(sl()));
-  sl.registerFactory(() => SubjectsCubit(sl(), sl(), sl(), sl(), sl()));
+  sl.registerLazySingleton(() => SetSubjectCover(sl()));
+  sl.registerFactory(
+    () => SubjectsCubit(sl(), sl(), sl(), sl(), sl(), sl()),
+  );
 
   // Notes (F2)
   sl.registerLazySingleton<NotesRepository>(
@@ -108,6 +119,18 @@ Future<void> initDependencies() async {
   sl.registerFactory(() => SummaryCubit(sl()));
   sl.registerFactory(() => QuizCubit(sl()));
   sl.registerFactory(() => FlashcardsCubit(sl()));
+
+  // Appearance (F4) — one app-wide Cubit.
+  sl.registerLazySingleton<AppearanceRepository>(
+    () => AppearanceRepositoryImpl(sl(), sl()),
+  );
+  sl.registerLazySingleton(() => WatchAppearance(sl()));
+  sl.registerLazySingleton(() => SaveTheme(sl()));
+  sl.registerLazySingleton(() => SetProfilePhoto(sl()));
+  sl.registerLazySingleton(() => SetHomeBanner(sl()));
+  sl.registerLazySingleton(
+    () => AppearanceCubit(sl(), sl(), sl(), sl(), sl()),
+  );
 
   // Router
   sl.registerLazySingleton<GoRouter>(

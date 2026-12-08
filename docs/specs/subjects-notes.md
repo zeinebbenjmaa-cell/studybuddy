@@ -21,10 +21,10 @@ Students keep notes organized by subject in one place, so revising starts from t
 
 **Subjects (`/subjects`)**
 - [x] **AC1** — Given I have no subjects, I see an empty state with a *Create your first subject* button.
-- [ ] **AC2** — When I create a subject with a name (1–40 chars, trimmed) and a color from a fixed palette of 8, it appears in the list immediately (live stream).
-- [ ] **AC3** — Subjects are sorted by `createdAt` ascending, each tile shows its color and name.
-- [ ] **AC4** — (Should) I can rename a subject from its tile menu.
-- [ ] **AC5** — (Should) Deleting a subject asks "Delete <name> and its N notes?" and, when confirmed, removes the subject and all its notes.
+- [x] **AC2** — When I create a subject with a name (1–40 chars, trimmed) and a color from a fixed palette of 8, it appears in the list immediately (live stream).
+- [x] **AC3** — Subjects are sorted by `createdAt` ascending, each tile shows its color and name.
+- [x] **AC4** — (Should) I can rename a subject from its tile menu.
+- [x] **AC5** — (Should) Deleting a subject asks "Delete <name> and its N notes?" and, when confirmed, removes the subject and all its notes.
 
 **Notes (`/subjects/:subjectId`)**
 - [ ] **AC6** — I see the subject's notes sorted by `updatedAt` descending; each tile shows title, the first 2 lines of content and the last-edited date.
@@ -42,7 +42,7 @@ Students keep notes organized by subject in one place, so revising starts from t
 
 | Screen | Content | States |
 |---|---|---|
-| Subjects | app bar (profile icon), list of subject tiles, FAB *New subject* (bottom sheet: name + color) | loading · empty · error + retry · list |
+| Subjects | header with "Hi {name}" and the profile avatar (replaces the app bar since F4), list of subject tiles, FAB *New subject* (bottom sheet: name + color) | loading · empty · error + retry · list |
 | Subject notes | app bar with subject name + menu, list of note tiles, FAB *New note* | loading · empty · error + retry · list |
 | Note editor | title field, multiline content field, counter, *Save*, *Delete* (edit only), *Study* (edit only) | idle · saving · error snackbar |
 

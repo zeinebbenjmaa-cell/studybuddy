@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/widgets/chunky.dart';
 import '../../../../core/widgets/error_retry_view.dart';
 import '../../../notes/domain/entities/note.dart';
 import '../cubit/quiz_cubit.dart';
@@ -20,7 +21,7 @@ class QuizTab extends StatelessWidget {
     return BlocBuilder<QuizCubit, QuizState>(
       builder: (context, state) => switch (state.status) {
         QuizStatus.idle => GeneratePrompt(
-            icon: Icons.quiz_outlined,
+            icon: Icons.extension_rounded,
             label: 'Generate quiz',
             noteContent: note.content,
             onGenerate: () => cubit.generate(note),
@@ -61,19 +62,59 @@ class _QuizScore extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final ratio = total == 0 ? 0 : score / total;
+    final cheer = ratio == 1
+        ? 'Perfect score!'
+        : ratio >= 0.6
+            ? 'Nice work!'
+            : 'Keep practicing, you got this!';
     return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Text('Your score'),
-          Text('$score / $total',
-              style: Theme.of(context).textTheme.displaySmall),
-          const SizedBox(height: 24),
-          FilledButton(
-              onPressed: onRetrySame, child: const Text('Retry same quiz')),
-          const SizedBox(height: 8),
-          OutlinedButton(onPressed: onNewQuiz, child: const Text('New quiz')),
-        ],
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 140,
+              height: 140,
+              decoration: BoxDecoration(
+                color: colors.primaryContainer,
+                shape: BoxShape.circle,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    '$score / $total',
+                    style: textTheme.headlineLarge
+                        ?.copyWith(color: colors.onPrimaryContainer),
+                  ),
+                  Text(
+                    'Your score',
+                    style: TextStyle(color: colors.onPrimaryContainer),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(cheer, style: textTheme.titleLarge),
+            const SizedBox(height: 24),
+            Chunky(
+              enabled: true,
+              child: FilledButton(
+                onPressed: onRetrySame,
+                child: const Text('Retry same quiz'),
+              ),
+            ),
+            const SizedBox(height: 10),
+            OutlinedButton(
+              onPressed: onNewQuiz,
+              child: const Text('New quiz'),
+            ),
+          ],
+        ),
       ),
     );
   }

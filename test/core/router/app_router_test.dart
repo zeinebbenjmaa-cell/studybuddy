@@ -1,12 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:studybuddy/core/di/injection.dart';
 import 'package:studybuddy/core/router/app_router.dart';
 import 'package:studybuddy/core/router/app_routes.dart';
+import 'package:studybuddy/features/appearance/presentation/cubit/appearance_cubit.dart';
+import 'package:studybuddy/features/appearance/presentation/cubit/appearance_state.dart';
 import 'package:studybuddy/features/auth/domain/entities/app_user.dart';
 import 'package:studybuddy/features/auth/domain/usecases/get_current_user.dart';
 import 'package:studybuddy/features/auth/domain/usecases/watch_auth_state.dart';
@@ -24,6 +27,7 @@ void main() {
   late MockAuthRepository repository;
   late StreamController<AppUser?> authStates;
   late GoRouter router;
+  late MockAppearanceCubit appearanceCubit;
   const user = AppUser(id: '1', email: 'a@b.co', displayName: 'Amira');
 
   setUp(() {
@@ -43,6 +47,10 @@ void main() {
     when(() => subjectsCubit.start()).thenAnswer((_) async {});
     sl.registerFactory<SubjectsCubit>(() => subjectsCubit);
 
+    sl.registerFactory<GetCurrentUser>(() => GetCurrentUser(repository));
+    appearanceCubit = MockAppearanceCubit();
+    when(() => appearanceCubit.state).thenReturn(const AppearanceState());
+
     router = createAppRouter(
       getCurrentUser: GetCurrentUser(repository),
       watchAuthState: WatchAuthState(repository),
@@ -55,7 +63,12 @@ void main() {
   });
 
   Future<void> pumpRouter(WidgetTester tester) async {
-    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pumpWidget(
+      BlocProvider<AppearanceCubit>.value(
+        value: appearanceCubit,
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
     await tester.pumpAndSettle();
   }
 

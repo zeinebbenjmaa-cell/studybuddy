@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'chunky.dart';
+import 'icon_bubble.dart';
+
 /// Centered empty-state message with one action button.
 class EmptyStateView extends StatelessWidget {
   const EmptyStateView({
@@ -18,16 +21,24 @@ class EmptyStateView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 64, color: Theme.of(context).colorScheme.outline),
-            const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center),
-            const SizedBox(height: 16),
-            FilledButton(onPressed: onAction, child: Text(actionLabel)),
+            IconBubble(icon: icon),
+            const SizedBox(height: 20),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 20),
+            Chunky(
+              enabled: true,
+              child:
+                  FilledButton(onPressed: onAction, child: Text(actionLabel)),
+            ),
           ],
         ),
       ),

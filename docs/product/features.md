@@ -36,6 +36,15 @@ Each feature has a full spec in `docs/specs/`. If this file and a spec disagree,
 | F3.4 | As a user, I regenerate a summary after editing a note | Should |
 | F3.5 | As a user, I save a flashcard deck to review later | Could |
 
+## F4 — Appearance → `docs/specs/appearance.md`
+
+| ID | User story | Priority |
+|---|---|---|
+| F4.1 | As a student, I see a cheerful, rounded, easy-to-read app on every screen | Should |
+| F4.2 | As a student, I pick my color theme (16 colors or my own) and light, dark or automatic mode | Should |
+| F4.3 | As a student, I add a profile photo, a home banner and a cover picture per subject | Could |
+| F4.4 | As a student, my choices follow me when I sign in on another device | Should |
+
 ## Screen map and routes
 
 | Screen | Route | Feature |
@@ -48,6 +57,7 @@ Each feature has a full spec in `docs/specs/`. If this file and a spec disagree,
 | Note editor (new / edit) | `/subjects/:subjectId/notes/new` · `/subjects/:subjectId/notes/:noteId` | F2 |
 | Study hub (summary · quiz · flashcards) | `/subjects/:subjectId/notes/:noteId/study` | F3 |
 | Profile | `/profile` | F1 |
+| Appearance | `/profile/appearance` | F4 |
 
 Router rule: a signed-out user is redirected to `/login`; a signed-in user who opens `/login` or `/register` is redirected to `/subjects`.
 

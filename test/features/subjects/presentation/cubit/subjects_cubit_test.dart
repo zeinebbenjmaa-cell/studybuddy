@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,6 +17,7 @@ void main() {
   late MockRenameSubject renameSubject;
   late MockDeleteSubject deleteSubject;
   late MockCountNotes countNotes;
+  late MockSetSubjectCover setSubjectCover;
   final subject = Subject(
     id: 's1',
     name: 'Networks',
@@ -29,6 +31,7 @@ void main() {
     renameSubject = MockRenameSubject();
     deleteSubject = MockDeleteSubject();
     countNotes = MockCountNotes();
+    setSubjectCover = MockSetSubjectCover();
   });
 
   SubjectsCubit buildCubit() => SubjectsCubit(
@@ -37,6 +40,7 @@ void main() {
         renameSubject,
         deleteSubject,
         countNotes,
+        setSubjectCover,
       );
 
   group('start', () {
@@ -154,6 +158,45 @@ void main() {
       act: (cubit) => cubit.deleteSubject('s1'),
       expect: () => const [
         SubjectsState(actionError: 'No connection. Try again.'),
+        SubjectsState(),
+      ],
+    );
+  });
+
+  group('setCover', () {
+    final bytes = Uint8List.fromList([1, 2, 3]);
+
+    blocTest<SubjectsCubit, SubjectsState>(
+      'saves the cover and emits nothing (the stream shows it)',
+      setUp: () => when(
+        () => setSubjectCover(
+          subjectId: any(named: 'subjectId'),
+          bytes: any(named: 'bytes'),
+        ),
+      ).thenAnswer((_) async {}),
+      build: buildCubit,
+      act: (cubit) => cubit.setCover('s1', bytes),
+      expect: () => const <SubjectsState>[],
+      verify: (_) =>
+          verify(() => setSubjectCover(subjectId: 's1', bytes: bytes)),
+    );
+
+    blocTest<SubjectsCubit, SubjectsState>(
+      'emits the action error when the picture is refused',
+      setUp: () => when(
+        () => setSubjectCover(
+          subjectId: any(named: 'subjectId'),
+          bytes: any(named: 'bytes'),
+        ),
+      ).thenThrow(
+        const ValidationFailure('This picture is too big. Try another one.'),
+      ),
+      build: buildCubit,
+      act: (cubit) => cubit.setCover('s1', bytes),
+      expect: () => const [
+        SubjectsState(
+          actionError: 'This picture is too big. Try another one.',
+        ),
         SubjectsState(),
       ],
     );

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import 'app.dart';
 import 'core/di/injection.dart';
+import 'features/appearance/presentation/cubit/appearance_cubit.dart';
 import 'features/auth/domain/usecases/watch_auth_state.dart';
 import 'firebase_options.dart';
 
@@ -35,5 +36,10 @@ Future<void> main() async {
   // opens straight on /subjects without seeing /login (F1 AC7).
   await sl<WatchAuthState>()().first;
 
-  runApp(StudyBuddyApp(router: sl<GoRouter>()));
+  runApp(
+    StudyBuddyApp(
+      router: sl<GoRouter>(),
+      appearanceCubit: sl<AppearanceCubit>()..start(),
+    ),
+  );
 }

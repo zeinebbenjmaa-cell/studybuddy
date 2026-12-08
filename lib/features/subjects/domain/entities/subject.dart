@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:equatable/equatable.dart';
 
 class Subject extends Equatable {
@@ -6,6 +8,7 @@ class Subject extends Equatable {
     required this.name,
     required this.colorValue,
     required this.createdAt,
+    this.cover,
   });
 
   final String id;
@@ -15,6 +18,9 @@ class Subject extends Equatable {
   final int colorValue;
   final DateTime createdAt;
 
+  /// Cover picture (JPEG bytes), or null to show the initial (F4).
+  final Uint8List? cover;
+
   @override
-  List<Object?> get props => [id, name, colorValue, createdAt];
+  List<Object?> get props => [id, name, colorValue, createdAt, cover];
 }
