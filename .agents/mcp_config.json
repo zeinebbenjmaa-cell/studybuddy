@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "dart": {
+      "command": "dart",
+      "args": ["mcp-server"]
+    },
+    "firebase": {
+      "command": "npx.cmd",
+      "args": ["-y", "firebase-tools@latest", "mcp"]
+    },
+    "stitch": {
+      "command": "npx.cmd",
+      "args": ["-y", "@_davideast/stitch-mcp@0.9.0", "proxy"]
+    }
+  }
+}
