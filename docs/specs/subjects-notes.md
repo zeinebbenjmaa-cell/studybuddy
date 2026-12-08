@@ -27,16 +27,16 @@ Students keep notes organized by subject in one place, so revising starts from t
 - [x] **AC5** — (Should) Deleting a subject asks "Delete <name> and its N notes?" and, when confirmed, removes the subject and all its notes.
 
 **Notes (`/subjects/:subjectId`)**
-- [ ] **AC6** — I see the subject's notes sorted by `updatedAt` descending; each tile shows title, the first 2 lines of content and the last-edited date.
+- [x] **AC6** — I see the subject's notes sorted by `updatedAt` descending; each tile shows title, the first 2 lines of content and the last-edited date.
 - [x] **AC7** — Given no notes, I see an empty state with a *New note* button.
-- [ ] **AC8** — A floating action button opens the note editor.
+- [x] **AC8** — A floating action button opens the note editor.
 
 **Note editor (`/subjects/:subjectId/notes/new` and `/:noteId`)**
 - [x] **AC9** — Title is required (1–80 chars); content up to 20 000 chars with a live counter.
-- [ ] **AC10** — *Save* creates or updates the note (sets `updatedAt`) and returns to the list.
+- [x] **AC10** — *Save* creates or updates the note (sets `updatedAt`) and returns to the list.
 - [x] **AC11** — Leaving with unsaved changes asks "Discard changes?".
-- [ ] **AC12** — From an existing note, a *Study* button opens `/subjects/:subjectId/notes/:noteId/study` (F3).
-- [ ] **AC13** — Deleting a note asks for confirmation and returns to the list.
+- [x] **AC12** — From an existing note, a *Study* button opens `/subjects/:subjectId/notes/:noteId/study` (F3).
+- [x] **AC13** — Deleting a note asks for confirmation and returns to the list.
 
 ## 4. UI
 

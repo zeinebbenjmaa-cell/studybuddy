@@ -34,11 +34,11 @@ Each student has a private account so their subjects and notes are theirs only, 
 - [x] **AC8** — Given I'm signed out, when I open any protected route, then I'm redirected to `/login`.
 
 **Forgot password (`/forgot-password`)** — Should
-- [ ] **AC9** — Given an email, when I tap *Send link*, then I see "If an account exists, a reset email was sent" (same message whether or not it exists).
+- [x] **AC9** — Given an email, when I tap *Send link*, then I see "If an account exists, a reset email was sent" (same message whether or not it exists).
 
 **Profile (`/profile`)** — Should
 - [x] **AC10** — I see my display name and email (email is read-only).
-- [ ] **AC11** — When I save a new display name (2–40 chars), it updates in Firestore and on screen.
+- [x] **AC11** — When I save a new display name (2–40 chars), it updates in Firestore and on screen.
 - [x] **AC12** — When I tap *Sign out*, I land on `/login` and the back button doesn't return to protected screens.
 
 ## 4. UI
