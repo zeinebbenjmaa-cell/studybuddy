@@ -3,9 +3,10 @@
 /// The model name lives here and nowhere else (see AGENTS.md § 6).
 abstract final class AiConfig {
   /// Gemini model used by Firebase AI Logic.
-  // TODO(developer): set the model name after checking the Firebase AI Logic
-  // "models" page. Never copy it from memory or from a skill example.
-  static const String model = '';
+  // Checked on 2026-12-08 at firebase.google.com/docs/ai-logic/models:
+  // stable, no shutdown date, no billing required, supports JSON output.
+  // Check that page again before changing it. Never copy it from memory.
+  static const String model = 'gemini-3.5-flash-lite';
 
   /// Minimum note length (characters) before AI tools are enabled.
   static const int minNoteLength = 200;
