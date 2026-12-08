@@ -7,7 +7,11 @@ import '../../domain/repositories/notes_repository.dart';
 import '../models/note_model.dart';
 
 class NotesRepositoryImpl implements NotesRepository {
-  NotesRepositoryImpl(this._auth, this._firestore);
+  NotesRepositoryImpl(
+    this._auth,
+    this._firestore, {
+    this.queuedAfter = const Duration(seconds: 5),
+  });
 
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
@@ -15,7 +19,8 @@ class NotesRepositoryImpl implements NotesRepository {
   /// Firestore saves writes to its local cache at once and syncs them later.
   /// Offline, a write's future only completes once the server confirms it,
   /// so after this delay the write is treated as queued (F2 § 7: no error).
-  static const Duration _queuedAfter = Duration(seconds: 5);
+  /// Shorter in tests.
+  final Duration queuedAfter;
 
   CollectionReference<Map<String, dynamic>> _notes(String subjectId) {
     final uid = _auth.currentUser?.uid;
@@ -140,7 +145,11 @@ class NotesRepositoryImpl implements NotesRepository {
   /// once the write is queued offline.
   Future<void> _write(Future<Object?> Function() write) async {
     try {
-      await write().timeout(_queuedAfter, onTimeout: () => null);
+      // `add` returns Future<DocumentReference>: drop its value first, or
+      // the `onTimeout` callback fails a runtime type check and the save
+      // never finishes.
+      final Future<void> done = write().then((_) {});
+      await done.timeout(queuedAfter, onTimeout: () {});
     } on FirebaseException catch (e) {
       throw _mapException(e);
     }
