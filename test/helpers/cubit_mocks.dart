@@ -1,4 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:studybuddy/features/appearance/presentation/cubit/appearance_cubit.dart';
+import 'package:studybuddy/features/appearance/presentation/cubit/appearance_state.dart';
 import 'package:studybuddy/features/auth/presentation/cubit/forgot_password_cubit.dart';
 import 'package:studybuddy/features/auth/presentation/cubit/forgot_password_state.dart';
 import 'package:studybuddy/features/auth/presentation/cubit/login_cubit.dart';
@@ -51,3 +53,6 @@ class MockQuizCubit extends MockCubit<QuizState> implements QuizCubit {}
 
 class MockFlashcardsCubit extends MockCubit<FlashcardsState>
     implements FlashcardsCubit {}
+
+class MockAppearanceCubit extends MockCubit<AppearanceState>
+    implements AppearanceCubit {}

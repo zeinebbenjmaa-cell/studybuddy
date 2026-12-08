@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../cubit/forgot_password_cubit.dart';
 import '../cubit/forgot_password_state.dart';
+import '../../../../core/widgets/friendly_header.dart';
 import '../../../../core/widgets/show_message.dart';
 import '../widgets/loading_button.dart';
 
@@ -37,6 +38,11 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
         body: ListView(
           padding: const EdgeInsets.all(24),
           children: [
+            const FriendlyHeader(
+              title: 'No worries',
+              subtitle: "Enter your email and we'll send you a reset link.",
+              icon: Icons.key_rounded,
+            ),
             TextField(
               controller: _email,
               keyboardType: TextInputType.emailAddress,

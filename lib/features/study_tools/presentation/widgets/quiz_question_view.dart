@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/widgets/chunky.dart';
 import '../cubit/quiz_state.dart';
+
+/// Shared green / red for right and wrong answers.
+const _right = Color(0xFF1D9E75);
 
 /// One question with its 4 options; after answering, right/wrong, the
 /// explanation and Next.
@@ -21,20 +25,37 @@ class QuizQuestionView extends StatelessWidget {
     final question = state.current;
     final selected = state.selectedIndex;
     final textTheme = Theme.of(context).textTheme;
-    final isLast = state.currentIndex == state.questions.length - 1;
+    final colors = Theme.of(context).colorScheme;
+    final total = state.questions.length;
+    final isLast = state.currentIndex == total - 1;
+    final isRight = selected == question.correctIndex;
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       children: [
-        Text(
-          '${state.currentIndex + 1} / ${state.questions.length}',
-          style: textTheme.labelLarge,
+        Row(
+          children: [
+            Expanded(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: LinearProgressIndicator(
+                  value: (state.currentIndex + 1) / total,
+                  minHeight: 10,
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Text(
+              '${state.currentIndex + 1} / $total',
+              style: textTheme.labelLarge?.copyWith(color: colors.primary),
+            ),
+          ],
         ),
-        const SizedBox(height: 8),
-        Text(question.question, style: textTheme.titleMedium),
-        const SizedBox(height: 16),
+        const SizedBox(height: 20),
+        Text(question.question, style: textTheme.titleLarge),
+        const SizedBox(height: 20),
         for (var i = 0; i < question.options.length; i++)
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.only(bottom: 10),
             child: _OptionButton(
               label: question.options[i],
               result: selected == null
@@ -48,17 +69,36 @@ class QuizQuestionView extends StatelessWidget {
             ),
           ),
         if (selected != null) ...[
-          const SizedBox(height: 8),
-          Text(
-            selected == question.correctIndex ? 'Right!' : 'Wrong',
-            style: textTheme.titleMedium,
+          const SizedBox(height: 6),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: isRight
+                  ? _right.withValues(alpha: 0.14)
+                  : colors.errorContainer,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  isRight ? 'Right!' : 'Wrong',
+                  style: textTheme.titleMedium?.copyWith(
+                    color: isRight ? _right : colors.onErrorContainer,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(question.explanation),
+              ],
+            ),
           ),
-          const SizedBox(height: 4),
-          Text(question.explanation),
-          const SizedBox(height: 16),
-          FilledButton(
-            onPressed: onNext,
-            child: Text(isLast ? 'See my score' : 'Next'),
+          const SizedBox(height: 20),
+          Chunky(
+            enabled: true,
+            child: FilledButton(
+              onPressed: onNext,
+              child: Text(isLast ? 'See my score' : 'Next'),
+            ),
           ),
         ],
       ],
@@ -82,20 +122,33 @@ class _OptionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final background = switch (result) {
-      true => Colors.green.withValues(alpha: 0.2),
-      false => colors.errorContainer,
-      null => null,
+    final (background, border, icon) = switch (result) {
+      true => (_right.withValues(alpha: 0.14), _right, Icons.check_circle),
+      false => (colors.errorContainer, colors.error, Icons.cancel),
+      null => (null, colors.outlineVariant, null),
     };
     return OutlinedButton(
       onPressed: onPressed,
       style: OutlinedButton.styleFrom(
         backgroundColor: background,
         disabledForegroundColor: colors.onSurface,
+        foregroundColor: colors.onSurface,
         alignment: Alignment.centerLeft,
         padding: const EdgeInsets.all(16),
+        side: BorderSide(color: border, width: 1.5),
+        textStyle: const TextStyle(
+          fontFamily: 'Nunito',
+          fontWeight: FontWeight.w600,
+          fontSize: 15,
+        ),
       ),
-      child: Text(label),
+      child: Row(
+        children: [
+          Expanded(child: Text(label)),
+          if (icon != null)
+            Icon(icon, color: result == true ? _right : colors.error),
+        ],
+      ),
     );
   }
 }

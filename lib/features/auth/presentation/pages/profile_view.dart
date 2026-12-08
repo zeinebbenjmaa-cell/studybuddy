@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -9,7 +11,10 @@ import '../../../../core/widgets/show_message.dart';
 import '../widgets/profile_form.dart';
 
 class ProfileView extends StatelessWidget {
-  const ProfileView({super.key});
+  const ProfileView({super.key, this.photo});
+
+  /// Profile photo from the app-wide appearance (F4).
+  final Uint8List? photo;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +42,8 @@ class ProfileView extends StatelessWidget {
               saving: state.status == ProfileStatus.saving,
               onSave: cubit.save,
               onSignOut: cubit.signOut,
+              photo: photo,
+              onOpenAppearance: () => context.push(AppRoutes.appearance),
             );
           }
           if (state.status == ProfileStatus.failure) {

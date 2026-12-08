@@ -94,7 +94,9 @@ class _CardFace extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return Card(
-      color: isBack ? colors.secondaryContainer : colors.primaryContainer,
+      color: isBack ? colors.tertiaryContainer : colors.primaryContainer,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: AnimatedSwitcher(
@@ -103,10 +105,37 @@ class _CardFace extends StatelessWidget {
             key: ValueKey(isBack),
             child: Padding(
               padding: const EdgeInsets.all(24),
-              child: Text(
-                text,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleLarge,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    isBack ? 'Answer' : 'Question',
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: isBack
+                              ? colors.onTertiaryContainer
+                              : colors.onPrimaryContainer,
+                        ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    text,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: isBack
+                              ? colors.onTertiaryContainer
+                              : colors.onPrimaryContainer,
+                        ),
+                  ),
+                  const SizedBox(height: 16),
+                  Icon(
+                    Icons.touch_app_rounded,
+                    size: 20,
+                    color: (isBack
+                            ? colors.onTertiaryContainer
+                            : colors.onPrimaryContainer)
+                        .withValues(alpha: 0.6),
+                  ),
+                ],
               ),
             ),
           ),

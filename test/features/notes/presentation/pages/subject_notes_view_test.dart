@@ -39,6 +39,45 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
   });
 
+  testWidgets('the subject menu offers Rename and Delete', (tester) async {
+    var renamed = 0;
+    var deleted = 0;
+    when(() => cubit.state).thenReturn(
+      const NotesState(status: NotesStatus.success),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: BlocProvider<NotesCubit>.value(
+          value: cubit,
+          child: SubjectNotesView(
+            subjectId: 's1',
+            subjectName: 'Networks',
+            onRename: () => renamed++,
+            onDelete: () => deleted++,
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.byTooltip('Subject options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Rename'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Subject options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+
+    expect(renamed, 1);
+    expect(deleted, 1);
+  });
+
+  testWidgets('hides the subject menu without actions', (tester) async {
+    await pumpView(tester, const NotesState(status: NotesStatus.success));
+
+    expect(find.byTooltip('Subject options'), findsNothing);
+  });
+
   testWidgets('shows the New note button when there are no notes', (
     tester,
   ) async {

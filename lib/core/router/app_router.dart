@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 
+import '../../features/appearance/presentation/pages/appearance_page.dart';
 import '../../features/auth/domain/usecases/get_current_user.dart';
 import '../../features/auth/domain/usecases/watch_auth_state.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
@@ -89,6 +90,12 @@ GoRouter createAppRouter({
       GoRoute(
         path: AppRoutes.profile,
         builder: (context, state) => const ProfilePage(),
+        routes: [
+          GoRoute(
+            path: 'appearance',
+            builder: (context, state) => const AppearancePage(),
+          ),
+        ],
       ),
     ],
   );

@@ -103,4 +103,4 @@ AI tutor chat, open-source models via OpenRouter / Groq (v2), saving quizzes, sp
 
 ## 10. Open questions
 
-- Teacher to confirm the Gemini model to put in `ai_config.dart` at the start of the AI session (models are retired often).
+- ~~Teacher to confirm the Gemini model to put in `ai_config.dart` at the start of the AI session (models are retired often).~~ Resolved 2026-12-08: `gemini-3.5-flash-lite`, listed as a featured stable model on the Firebase AI Logic models page (no billing required, JSON output supported). Re-check that page before changing it.

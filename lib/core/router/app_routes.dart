@@ -9,6 +9,7 @@ abstract final class AppRoutes {
   static const String editNote = '/subjects/:subjectId/notes/:noteId';
   static const String studyHub = '/subjects/:subjectId/notes/:noteId/study';
   static const String profile = '/profile';
+  static const String appearance = '/profile/appearance';
 
   static String subjectNotesPath(String subjectId) => '/subjects/$subjectId';
 

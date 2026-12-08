@@ -1,7 +1,10 @@
+import 'dart:typed_data';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../../../core/error/failure.dart';
+import '../../../../core/utils/picture_codec.dart';
 import '../../domain/entities/subject.dart';
 import '../../domain/repositories/subjects_repository.dart';
 import '../models/subject_model.dart';
@@ -66,6 +69,15 @@ class SubjectsRepositoryImpl implements SubjectsRepository {
     required String name,
   }) =>
       _write(() => _subjects.doc(subjectId).update({'name': name}));
+
+  @override
+  Future<void> setCover({required String subjectId, Uint8List? bytes}) =>
+      _write(
+        () => _subjects.doc(subjectId).update({
+          'cover':
+              bytes == null ? FieldValue.delete() : PictureCodec.encode(bytes),
+        }),
+      );
 
   @override
   Future<void> deleteSubject(String subjectId) => _write(() async {

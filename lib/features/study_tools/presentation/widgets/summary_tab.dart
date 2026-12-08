@@ -21,7 +21,7 @@ class SummaryTab extends StatelessWidget {
     return BlocBuilder<SummaryCubit, SummaryState>(
       builder: (context, state) => switch (state.status) {
         SummaryStatus.initial || SummaryStatus.idle => GeneratePrompt(
-            icon: Icons.summarize_outlined,
+            icon: Icons.lightbulb_rounded,
             label: 'Generate summary',
             noteContent: note.content,
             onGenerate: () => cubit.generate(note),
@@ -57,7 +57,7 @@ class _SummaryResult extends StatelessWidget {
     final generatedAt = state.generatedAt;
     final colors = Theme.of(context).colorScheme;
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       children: [
         if (state.noteChanged)
           Card(
@@ -67,7 +67,17 @@ class _SummaryResult extends StatelessWidget {
               title: Text('Your note changed since this summary'),
             ),
           ),
-        Text(state.summary ?? '', style: Theme.of(context).textTheme.bodyLarge),
+        Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: colors.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: Text(
+            state.summary ?? '',
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.6),
+          ),
+        ),
         if (generatedAt != null) ...[
           const SizedBox(height: 12),
           Text(

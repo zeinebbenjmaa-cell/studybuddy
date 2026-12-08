@@ -105,13 +105,19 @@ class _NoteFormState extends State<NoteForm> {
               : null,
         ),
         body: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
           children: [
+            if (existing) ...[
+              _StudyCard(onStudy: widget.onStudy),
+              const SizedBox(height: 16),
+            ],
             TextField(
               controller: _title,
               maxLength: NoteRules.maxTitleLength,
+              style: Theme.of(context).textTheme.titleLarge,
               decoration: const InputDecoration(labelText: 'Title'),
             ),
+            const SizedBox(height: 8),
             TextField(
               controller: _content,
               minLines: 10,
@@ -124,6 +130,66 @@ class _NoteFormState extends State<NoteForm> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "Study it your way" card shown above an existing note.
+class _StudyCard extends StatelessWidget {
+  const _StudyCard({required this.onStudy});
+
+  final VoidCallback onStudy;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    return Material(
+      color: colors.primaryContainer,
+      borderRadius: BorderRadius.circular(22),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onStudy,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: colors.primary,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child:
+                    Icon(Icons.auto_awesome_rounded, color: colors.onPrimary),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Study it your way',
+                      style: textTheme.titleMedium
+                          ?.copyWith(color: colors.onPrimaryContainer),
+                    ),
+                    Text(
+                      'Summary, quiz and flashcards with AI',
+                      style: textTheme.bodySmall
+                          ?.copyWith(color: colors.onPrimaryContainer),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: colors.onPrimaryContainer,
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -42,7 +42,7 @@ Students keep notes organized by subject in one place, so revising starts from t
 
 | Screen | Content | States |
 |---|---|---|
-| Subjects | app bar (profile icon), list of subject tiles, FAB *New subject* (bottom sheet: name + color) | loading · empty · error + retry · list |
+| Subjects | header with "Hi {name}" and the profile avatar (replaces the app bar since F4), list of subject tiles, FAB *New subject* (bottom sheet: name + color) | loading · empty · error + retry · list |
 | Subject notes | app bar with subject name + menu, list of note tiles, FAB *New note* | loading · empty · error + retry · list |
 | Note editor | title field, multiline content field, counter, *Save*, *Delete* (edit only), *Study* (edit only) | idle · saving · error snackbar |
 

@@ -14,19 +14,41 @@ class SubjectNotesView extends StatelessWidget {
     super.key,
     required this.subjectId,
     this.subjectName,
+    this.onRename,
+    this.onDelete,
   });
 
   final String subjectId;
 
-  /// Passed from the Subjects list; null when the page is opened directly.
+  /// The subject's name; null until it is known.
   final String? subjectName;
+
+  /// Subject menu actions (F2 § 4). The menu is hidden when both are null.
+  final VoidCallback? onRename;
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
     void newNote() => context.push(AppRoutes.newNotePath(subjectId));
 
     return Scaffold(
-      appBar: AppBar(title: Text(subjectName ?? 'Notes')),
+      appBar: AppBar(
+        title: Text(subjectName ?? 'Notes'),
+        actions: [
+          if (onRename != null || onDelete != null)
+            PopupMenuButton<VoidCallback>(
+              tooltip: 'Subject options',
+              icon: const Icon(Icons.more_vert_rounded),
+              onSelected: (action) => action(),
+              itemBuilder: (context) => [
+                if (onRename != null)
+                  PopupMenuItem(value: onRename, child: const Text('Rename')),
+                if (onDelete != null)
+                  PopupMenuItem(value: onDelete, child: const Text('Delete')),
+              ],
+            ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: newNote,
         icon: const Icon(Icons.add),
@@ -42,20 +64,22 @@ class SubjectNotesView extends StatelessWidget {
               onRetry: () => context.read<NotesCubit>().watch(subjectId),
             ),
           NotesStatus.success when state.notes.isEmpty => EmptyStateView(
-              icon: Icons.note_alt_outlined,
+              icon: Icons.edit_note_rounded,
               message: 'No notes yet',
               actionLabel: 'New note',
               onAction: newNote,
             ),
           NotesStatus.success => ListView(
-              padding: const EdgeInsets.only(bottom: 88),
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 96),
               children: [
-                for (final note in state.notes)
+                for (final note in state.notes) ...[
                   NoteTile(
                     note: note,
                     onTap: () => context
                         .push(AppRoutes.editNotePath(subjectId, note.id)),
                   ),
+                  const SizedBox(height: 10),
+                ],
               ],
             ),
         },
