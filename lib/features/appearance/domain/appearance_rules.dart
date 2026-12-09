@@ -1,7 +1,7 @@
 /// Theme palette and picture limits (F4).
 abstract final class AppearanceRules {
-  /// Sunny teal.
-  static const int defaultColor = 0xFF1D9E75;
+  /// Peach (chosen by the developer on 2026-12-09).
+  static const int defaultColor = 0xFFF0997B;
 
   /// The 16 ready-made theme colors, in display order.
   static const List<({String name, int value})> palette = [

@@ -28,7 +28,7 @@ The app should feel friendly and welcoming to students of every age and backgrou
 - [x] **AC6** — Given I pick a home banner picture, then it is shown at the top of the home screen. I can remove it.
 - [x] **AC7** — Given a subject's menu, when I pick a cover picture, then it is shown on that subject's card instead of its letter. I can remove it.
 - [x] **AC8** — Pictures are shrunk before saving (photo and cover at most 400 px, banner at most 1200 × 500 px). A picture still larger than the limit after shrinking is refused with "This picture is too big. Try another one."
-- [x] **AC9** — Signed out (sign-in, register, forgot password), the app uses the default theme (Sunny teal, Auto mode).
+- [x] **AC9** — Signed out (sign-in, register, forgot password), the app uses the default theme (Peach, Auto mode).
 - [ ] **AC10** — Signing in on another device shows the same theme, mode and pictures.
 
 ## 4. UI
@@ -67,7 +67,7 @@ Reference: the approved mockups "friendly" (v3) and "themes and pictures" in the
 | Save fails (permission, network error) | The change shows at once; if saving fails it goes back to the previous choice and a snackbar shows the message |
 | User cancels the picture picker | Nothing changes |
 | Picture over the size limit | ValidationFailure "This picture is too big. Try another one." |
-| Stored color/mode missing or invalid | Default theme (Sunny teal, Auto) |
+| Stored color/mode missing or invalid | Default theme (Peach, Auto) |
 
 ## 8. Tests required
 
