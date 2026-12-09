@@ -4,9 +4,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/friendly_header.dart';
+import '../../../../core/widgets/show_message.dart';
 import '../cubit/login_cubit.dart';
 import '../cubit/login_state.dart';
-import '../../../../core/widgets/show_message.dart';
+import '../widgets/auth_footer_link.dart';
+import '../widgets/field_label.dart';
 import '../widgets/loading_button.dart';
 import '../widgets/password_field.dart';
 
@@ -44,43 +46,57 @@ class _LoginViewState extends State<LoginView> {
         }
       },
       builder: (context, state) => Scaffold(
-        body: SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.all(24),
-            children: [
-              const FriendlyHeader(
-                title: 'Hey, welcome back',
-                subtitle: "Sign in and let's pick up where you left off.",
+        bottomNavigationBar: AuthFooterLink(
+          question: 'New to StudyBuddy?',
+          action: 'Create an account',
+          onPressed: () => context.go(AppRoutes.register),
+        ),
+        body: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const FriendlyHeader(
+              title: 'Hey, welcome back',
+              subtitle: "Sign in and let's pick up where you left off.",
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const FieldLabel('Email'),
+                  TextField(
+                    controller: _email,
+                    keyboardType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                    decoration: const InputDecoration(
+                      hintText: 'you@university.edu',
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  PasswordField(
+                    controller: _password,
+                    label: 'Password',
+                    hint: 'Enter your password',
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (_) => _submit(),
+                  ),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: () => context.push(AppRoutes.forgotPassword),
+                      child: const Text('Forgot password?'),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  LoadingButton(
+                    label: 'Sign in',
+                    loading: state.status == LoginStatus.loading,
+                    onPressed: _submit,
+                  ),
+                ],
               ),
-              TextField(
-                controller: _email,
-                keyboardType: TextInputType.emailAddress,
-                textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(labelText: 'Email'),
-              ),
-              const SizedBox(height: 16),
-              PasswordField(
-                controller: _password,
-                label: 'Password',
-                textInputAction: TextInputAction.done,
-                onSubmitted: (_) => _submit(),
-              ),
-              const SizedBox(height: 24),
-              LoadingButton(
-                label: 'Sign in',
-                loading: state.status == LoginStatus.loading,
-                onPressed: _submit,
-              ),
-              TextButton(
-                onPressed: () => context.push(AppRoutes.forgotPassword),
-                child: const Text('Forgot password?'),
-              ),
-              TextButton(
-                onPressed: () => context.go(AppRoutes.register),
-                child: const Text('Create an account'),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
