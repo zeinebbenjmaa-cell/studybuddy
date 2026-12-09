@@ -15,6 +15,8 @@ abstract final class AppTheme {
     const heavy = FontWeight.w800;
     final rounded14 = BorderRadius.circular(14);
     final rounded16 = BorderRadius.circular(16);
+    // Fully round "pill" buttons, as in the Stitch design.
+    const pill = StadiumBorder();
     const buttonText = TextStyle(fontWeight: heavy, fontSize: 15);
 
     return base.copyWith(
@@ -62,14 +64,14 @@ abstract final class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(52),
-          shape: RoundedRectangleBorder(borderRadius: rounded16),
+          shape: pill,
           textStyle: buttonText,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           minimumSize: const Size.fromHeight(48),
-          shape: RoundedRectangleBorder(borderRadius: rounded16),
+          shape: pill,
           side: BorderSide(color: colors.outlineVariant, width: 1.5),
           textStyle: buttonText,
         ),
@@ -80,7 +82,7 @@ abstract final class AppTheme {
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: colors.primary,
         foregroundColor: colors.onPrimary,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        shape: pill,
         extendedTextStyle: buttonText,
       ),
       cardTheme: CardThemeData(

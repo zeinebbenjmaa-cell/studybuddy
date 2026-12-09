@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 
-/// Password input with a show/hide toggle (purely visual state).
+import 'field_label.dart';
+
+/// Password input with its label above and a show/hide toggle (purely
+/// visual state).
 class PasswordField extends StatefulWidget {
   const PasswordField({
     super.key,
     required this.controller,
     required this.label,
+    this.hint,
     this.errorText,
     this.textInputAction,
     this.onSubmitted,
@@ -13,6 +17,7 @@ class PasswordField extends StatefulWidget {
 
   final TextEditingController controller;
   final String label;
+  final String? hint;
   final String? errorText;
   final TextInputAction? textInputAction;
   final ValueChanged<String>? onSubmitted;
@@ -26,20 +31,26 @@ class _PasswordFieldState extends State<PasswordField> {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      controller: widget.controller,
-      obscureText: _obscured,
-      textInputAction: widget.textInputAction,
-      onSubmitted: widget.onSubmitted,
-      decoration: InputDecoration(
-        labelText: widget.label,
-        errorText: widget.errorText,
-        suffixIcon: IconButton(
-          tooltip: _obscured ? 'Show password' : 'Hide password',
-          icon: Icon(_obscured ? Icons.visibility : Icons.visibility_off),
-          onPressed: () => setState(() => _obscured = !_obscured),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FieldLabel(widget.label),
+        TextField(
+          controller: widget.controller,
+          obscureText: _obscured,
+          textInputAction: widget.textInputAction,
+          onSubmitted: widget.onSubmitted,
+          decoration: InputDecoration(
+            hintText: widget.hint,
+            errorText: widget.errorText,
+            suffixIcon: IconButton(
+              tooltip: _obscured ? 'Show password' : 'Hide password',
+              icon: Icon(_obscured ? Icons.visibility : Icons.visibility_off),
+              onPressed: () => setState(() => _obscured = !_obscured),
+            ),
+          ),
         ),
-      ),
+      ],
     );
   }
 }

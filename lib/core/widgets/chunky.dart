@@ -16,7 +16,7 @@ class Chunky extends StatelessWidget {
         color: enabled
             ? edge.withLightness((edge.lightness - 0.12).clamp(0, 1)).toColor()
             : Colors.transparent,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(999),
       ),
       child: Padding(padding: const EdgeInsets.only(bottom: 3), child: child),
     );

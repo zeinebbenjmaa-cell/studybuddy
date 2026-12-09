@@ -1,102 +1,81 @@
 import 'package:flutter/material.dart';
 
-/// Playful header for the sign-in screens: bubbles, the app icon, a greeting.
+/// Full-width banner for the sign-in screens (Stitch design): optional back
+/// arrow, the app logo with "StudyBuddy", a title and a subtitle.
 class FriendlyHeader extends StatelessWidget {
   const FriendlyHeader({
     super.key,
     required this.title,
     required this.subtitle,
     this.icon = Icons.auto_stories_rounded,
+    this.onBack,
   });
 
   final String title;
   final String subtitle;
   final IconData icon;
 
+  /// Shows a back arrow when set.
+  final VoidCallback? onBack;
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          height: 150,
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            color: colors.primaryContainer,
-            borderRadius: BorderRadius.circular(28),
-          ),
-          child: Stack(
+    final ink = colors.onPrimaryContainer;
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.fromLTRB(
+        24,
+        MediaQuery.paddingOf(context).top + (onBack == null ? 32 : 8),
+        24,
+        28,
+      ),
+      decoration: BoxDecoration(
+        color: colors.primaryContainer,
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (onBack != null) ...[
+            IconButton(
+              tooltip: 'Back',
+              onPressed: onBack,
+              icon: Icon(Icons.arrow_back_rounded, color: ink),
+              padding: EdgeInsets.zero,
+              alignment: Alignment.centerLeft,
+            ),
+            const SizedBox(height: 8),
+          ],
+          Row(
             children: [
-              _Bubble(
-                size: 110,
-                top: -30,
-                right: -20,
-                color: colors.tertiaryContainer,
-              ),
-              _Bubble(
-                size: 64,
-                bottom: -20,
-                left: 24,
-                color: colors.secondaryContainer,
-              ),
-              _Bubble(size: 22, top: 26, left: 60, color: colors.surface),
-              Center(
-                child: Container(
-                  width: 76,
-                  height: 76,
-                  decoration: BoxDecoration(
-                    color: colors.primary,
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  child: Icon(icon, size: 40, color: colors.onPrimary),
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: BorderRadius.circular(14),
                 ),
+                child: Icon(icon, size: 26, color: colors.primary),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                'StudyBuddy',
+                style: textTheme.titleLarge?.copyWith(color: ink),
               ),
             ],
           ),
-        ),
-        const SizedBox(height: 20),
-        Text(title, style: textTheme.headlineSmall),
-        const SizedBox(height: 4),
-        Text(
-          subtitle,
-          style: textTheme.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
-        ),
-        const SizedBox(height: 24),
-      ],
-    );
-  }
-}
-
-class _Bubble extends StatelessWidget {
-  const _Bubble({
-    required this.size,
-    required this.color,
-    this.top,
-    this.right,
-    this.bottom,
-    this.left,
-  });
-
-  final double size;
-  final Color color;
-  final double? top;
-  final double? right;
-  final double? bottom;
-  final double? left;
-
-  @override
-  Widget build(BuildContext context) {
-    return Positioned(
-      top: top,
-      right: right,
-      bottom: bottom,
-      left: left,
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          const SizedBox(height: 24),
+          Text(title, style: textTheme.headlineMedium?.copyWith(color: ink)),
+          const SizedBox(height: 6),
+          Text(
+            subtitle,
+            style: textTheme.bodyLarge?.copyWith(
+              color: ink.withValues(alpha: 0.8),
+            ),
+          ),
+        ],
       ),
     );
   }
