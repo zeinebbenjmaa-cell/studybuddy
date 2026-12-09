@@ -6,6 +6,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/confirm_dialog.dart';
 import '../../../../core/widgets/show_message.dart';
+import '../../../subjects/domain/entities/subject.dart';
 import '../../../subjects/presentation/cubit/subjects_cubit.dart';
 import '../../../subjects/presentation/cubit/subjects_state.dart';
 import '../../../subjects/presentation/widgets/subject_form_sheet.dart';
@@ -75,13 +76,12 @@ class _SubjectNotesBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final liveName = context.select<SubjectsCubit, String?>(
+    final subject = context.select<SubjectsCubit, Subject?>(
       (cubit) => cubit.state.subjects
           .where((subject) => subject.id == subjectId)
-          .firstOrNull
-          ?.name,
+          .firstOrNull,
     );
-    final name = liveName ?? fallbackName;
+    final name = subject?.name ?? fallbackName;
     return BlocListener<SubjectsCubit, SubjectsState>(
       listenWhen: (previous, current) => current.actionError != null,
       listener: (context, state) =>
@@ -89,6 +89,7 @@ class _SubjectNotesBody extends StatelessWidget {
       child: SubjectNotesView(
         subjectId: subjectId,
         subjectName: name,
+        subjectColor: subject?.colorValue,
         onRename: name == null ? null : () => _rename(context, name),
         onDelete: name == null ? null : () => _delete(context, name),
       ),

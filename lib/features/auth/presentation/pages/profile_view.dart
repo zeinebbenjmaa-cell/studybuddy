@@ -19,7 +19,7 @@ class ProfileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
+      appBar: AppBar(title: const Text('Profile'), centerTitle: true),
       body: BlocConsumer<ProfileCubit, ProfileState>(
         listener: (context, state) {
           switch (state.status) {

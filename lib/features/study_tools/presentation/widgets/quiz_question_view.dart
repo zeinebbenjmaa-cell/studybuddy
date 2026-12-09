@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/widgets/chunky.dart';
 import '../cubit/quiz_state.dart';
+import 'tool_card.dart';
 
 /// Shared green / red for right and wrong answers.
 const _right = Color(0xFF1D9E75);
@@ -32,44 +33,44 @@ class QuizQuestionView extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: ClipRRect(
+        ToolCard(
+          icon: Icons.quiz_outlined,
+          title: 'Quiz',
+          trailing: ToolChip('${state.currentIndex + 1} / $total'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: LinearProgressIndicator(
                   value: (state.currentIndex + 1) / total,
-                  minHeight: 10,
+                  minHeight: 8,
+                  backgroundColor: colors.surfaceContainerHigh,
                 ),
               ),
-            ),
-            const SizedBox(width: 12),
-            Text(
-              '${state.currentIndex + 1} / $total',
-              style: textTheme.labelLarge?.copyWith(color: colors.primary),
-            ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        Text(question.question, style: textTheme.titleLarge),
-        const SizedBox(height: 20),
-        for (var i = 0; i < question.options.length; i++)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: _OptionButton(
-              label: question.options[i],
-              result: selected == null
-                  ? null
-                  : i == question.correctIndex
-                      ? true
-                      : i == selected
-                          ? false
-                          : null,
-              onPressed: selected == null ? () => onAnswer(i) : null,
-            ),
+              const SizedBox(height: 20),
+              Text(question.question, style: textTheme.titleLarge),
+              const SizedBox(height: 18),
+              for (var i = 0; i < question.options.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: _OptionButton(
+                    label: question.options[i],
+                    result: selected == null
+                        ? null
+                        : i == question.correctIndex
+                            ? true
+                            : i == selected
+                                ? false
+                                : null,
+                    onPressed: selected == null ? () => onAnswer(i) : null,
+                  ),
+                ),
+            ],
           ),
+        ),
         if (selected != null) ...[
-          const SizedBox(height: 6),
+          const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -125,12 +126,13 @@ class _OptionButton extends StatelessWidget {
     final (background, border, icon) = switch (result) {
       true => (_right.withValues(alpha: 0.14), _right, Icons.check_circle),
       false => (colors.errorContainer, colors.error, Icons.cancel),
-      null => (null, colors.outlineVariant, null),
+      null => (colors.surfaceContainerLow, colors.outlineVariant, null),
     };
     return OutlinedButton(
       onPressed: onPressed,
       style: OutlinedButton.styleFrom(
         backgroundColor: background,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         disabledForegroundColor: colors.onSurface,
         foregroundColor: colors.onSurface,
         alignment: Alignment.centerLeft,

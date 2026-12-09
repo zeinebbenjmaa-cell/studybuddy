@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/widgets/confirm_dialog.dart';
+import '../../../../core/widgets/field_label.dart';
 import '../../domain/entities/note.dart';
 import '../../domain/note_rules.dart';
+import 'study_card.dart';
 
 /// Title and content fields with Save, and Study / Delete for an existing
 /// note. Asks "Discard changes?" when leaving with unsaved edits.
@@ -66,8 +68,38 @@ class _NoteFormState extends State<NoteForm> {
     if (confirmed) widget.onDelete();
   }
 
+  List<Widget> _actions(ColorScheme colors) {
+    final existing = widget.note != null;
+    return [
+      IconButton(
+        tooltip: 'Save',
+        icon: const Icon(Icons.check_rounded),
+        color: colors.primary,
+        onPressed: widget.saving
+            ? null
+            : () => widget.onSave(_title.text, _content.text),
+      ),
+      if (existing) ...[
+        IconButton(
+          tooltip: 'Study',
+          icon: const Icon(Icons.auto_awesome_outlined),
+          color: colors.primary,
+          onPressed: widget.onStudy,
+        ),
+        IconButton(
+          tooltip: 'Delete',
+          icon: const Icon(Icons.delete_outline_rounded),
+          color: colors.error,
+          onPressed: widget.saving ? null : _confirmDelete,
+        ),
+      ],
+      const SizedBox(width: 4),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final existing = widget.note != null;
     return PopScope(
       canPop: !_dirty || widget.saving,
@@ -77,26 +109,7 @@ class _NoteFormState extends State<NoteForm> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(existing ? 'Edit note' : 'New note'),
-          actions: [
-            if (existing) ...[
-              IconButton(
-                tooltip: 'Study',
-                icon: const Icon(Icons.school_outlined),
-                onPressed: widget.onStudy,
-              ),
-              IconButton(
-                tooltip: 'Delete',
-                icon: const Icon(Icons.delete_outline),
-                onPressed: widget.saving ? null : _confirmDelete,
-              ),
-            ],
-            TextButton(
-              onPressed: widget.saving
-                  ? null
-                  : () => widget.onSave(_title.text, _content.text),
-              child: const Text('Save'),
-            ),
-          ],
+          actions: _actions(colors),
           bottom: widget.saving
               ? const PreferredSize(
                   preferredSize: Size.fromHeight(4),
@@ -108,88 +121,30 @@ class _NoteFormState extends State<NoteForm> {
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
           children: [
             if (existing) ...[
-              _StudyCard(onStudy: widget.onStudy),
-              const SizedBox(height: 16),
+              StudyCard(onStudy: widget.onStudy),
+              const SizedBox(height: 24),
             ],
+            const FieldLabel('Title'),
             TextField(
               controller: _title,
               maxLength: NoteRules.maxTitleLength,
-              style: Theme.of(context).textTheme.titleLarge,
-              decoration: const InputDecoration(labelText: 'Title'),
+              style: Theme.of(context).textTheme.titleMedium,
+              decoration: const InputDecoration(hintText: 'Give it a title'),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
+            const FieldLabel('Content'),
             TextField(
               controller: _content,
               minLines: 10,
               maxLines: null,
               maxLength: NoteRules.maxContentLength,
               keyboardType: TextInputType.multiline,
+              style: const TextStyle(height: 1.6),
               decoration: const InputDecoration(
-                labelText: 'Content',
-                alignLabelWithHint: true,
+                hintText: 'Write or paste your course notes here',
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// "Study it your way" card shown above an existing note.
-class _StudyCard extends StatelessWidget {
-  const _StudyCard({required this.onStudy});
-
-  final VoidCallback onStudy;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    return Material(
-      color: colors.primaryContainer,
-      borderRadius: BorderRadius.circular(22),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onStudy,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: colors.primary,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child:
-                    Icon(Icons.auto_awesome_rounded, color: colors.onPrimary),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Study it your way',
-                      style: textTheme.titleMedium
-                          ?.copyWith(color: colors.onPrimaryContainer),
-                    ),
-                    Text(
-                      'Summary, quiz and flashcards with AI',
-                      style: textTheme.bodySmall
-                          ?.copyWith(color: colors.onPrimaryContainer),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                Icons.chevron_right_rounded,
-                color: colors.onPrimaryContainer,
-              ),
-            ],
-          ),
         ),
       ),
     );

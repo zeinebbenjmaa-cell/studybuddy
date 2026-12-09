@@ -5,7 +5,7 @@ import '../../../../core/widgets/friendly_header.dart';
 import '../../../../core/widgets/show_message.dart';
 import '../cubit/forgot_password_cubit.dart';
 import '../cubit/forgot_password_state.dart';
-import '../widgets/field_label.dart';
+import '../../../../core/widgets/field_label.dart';
 import '../widgets/loading_button.dart';
 
 class ForgotPasswordView extends StatefulWidget {

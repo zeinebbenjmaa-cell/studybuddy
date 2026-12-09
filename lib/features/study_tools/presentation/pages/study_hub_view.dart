@@ -37,28 +37,7 @@ class StudyHubView extends StatelessWidget {
                 title: Text(note.title),
                 bottom: const PreferredSize(
                   preferredSize: Size.fromHeight(64),
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
-                    child: TabBar(
-                      tabs: [
-                        Tab(
-                          text: 'Summary',
-                          icon: Icon(Icons.lightbulb_outline_rounded),
-                          iconMargin: EdgeInsets.zero,
-                        ),
-                        Tab(
-                          text: 'Quiz',
-                          icon: Icon(Icons.extension_outlined),
-                          iconMargin: EdgeInsets.zero,
-                        ),
-                        Tab(
-                          text: 'Flashcards',
-                          icon: Icon(Icons.style_outlined),
-                          iconMargin: EdgeInsets.zero,
-                        ),
-                      ],
-                    ),
-                  ),
+                  child: _PillTabs(),
                 ),
               ),
               body: TabBarView(
@@ -84,6 +63,43 @@ class StudyHubView extends StatelessWidget {
               : const Center(child: CircularProgressIndicator()),
         );
       },
+    );
+  }
+}
+
+/// Summary / Quiz / Flashcards as a pill-shaped segmented bar (Stitch
+/// design).
+class _PillTabs extends StatelessWidget {
+  const _PillTabs();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+      child: Container(
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          color: colors.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: TabBar(
+          dividerColor: Colors.transparent,
+          indicatorSize: TabBarIndicatorSize.tab,
+          indicator: BoxDecoration(
+            color: colors.primary,
+            borderRadius: BorderRadius.circular(999),
+          ),
+          labelColor: colors.onPrimary,
+          unselectedLabelColor: colors.onSurfaceVariant,
+          splashBorderRadius: BorderRadius.circular(999),
+          tabs: const [
+            Tab(text: 'Summary', height: 40),
+            Tab(text: 'Quiz', height: 40),
+            Tab(text: 'Flashcards', height: 40),
+          ],
+        ),
+      ),
     );
   }
 }

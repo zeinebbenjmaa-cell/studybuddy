@@ -14,6 +14,7 @@ class SubjectNotesView extends StatelessWidget {
     super.key,
     required this.subjectId,
     this.subjectName,
+    this.subjectColor,
     this.onRename,
     this.onDelete,
   });
@@ -22,6 +23,9 @@ class SubjectNotesView extends StatelessWidget {
 
   /// The subject's name; null until it is known.
   final String? subjectName;
+
+  /// The subject's ARGB color, shown as a dot before its name.
+  final int? subjectColor;
 
   /// Subject menu actions (F2 § 4). The menu is hidden when both are null.
   final VoidCallback? onRename;
@@ -33,7 +37,20 @@ class SubjectNotesView extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(subjectName ?? 'Notes'),
+        centerTitle: true,
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (subjectColor != null) ...[
+              CircleAvatar(radius: 6, backgroundColor: Color(subjectColor!)),
+              const SizedBox(width: 10),
+            ],
+            Flexible(
+              child:
+                  Text(subjectName ?? 'Notes', overflow: TextOverflow.ellipsis),
+            ),
+          ],
+        ),
         actions: [
           if (onRename != null || onDelete != null)
             PopupMenuButton<VoidCallback>(
@@ -72,6 +89,17 @@ class SubjectNotesView extends StatelessWidget {
           NotesStatus.success => ListView(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 96),
               children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(4, 4, 4, 14),
+                  child: Text(
+                    state.notes.length == 1
+                        ? '1 note'
+                        : '${state.notes.length} notes',
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                  ),
+                ),
                 for (final note in state.notes) ...[
                   NoteTile(
                     note: note,

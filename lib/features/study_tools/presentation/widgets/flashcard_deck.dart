@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../domain/entities/flashcard.dart';
+import 'tool_card.dart';
 
 /// Swipeable cards that flip on tap, with a counter and previous/next.
 /// The page and flipped card are purely visual state.
@@ -33,8 +34,36 @@ class _FlashcardDeckState extends State<FlashcardDeck> {
   @override
   Widget build(BuildContext context) {
     final count = widget.cards.length;
+    final colors = Theme.of(context).colorScheme;
     return Column(
       children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
+          child: Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: colors.primaryContainer,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(
+                  Icons.style_outlined,
+                  color: colors.onPrimaryContainer,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'Flashcards',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
+              const ToolChip('Tap to flip'),
+            ],
+          ),
+        ),
         Expanded(
           child: PageView.builder(
             controller: _controller,
@@ -60,14 +89,22 @@ class _FlashcardDeckState extends State<FlashcardDeck> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            IconButton(
+            IconButton.filledTonal(
               tooltip: 'Previous card',
+              iconSize: 28,
               icon: const Icon(Icons.chevron_left),
               onPressed: _index > 0 ? () => _goTo(_index - 1) : null,
             ),
-            Text('${_index + 1} / $count'),
-            IconButton(
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Text(
+                '${_index + 1} / $count',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            IconButton.filled(
               tooltip: 'Next card',
+              iconSize: 28,
               icon: const Icon(Icons.chevron_right),
               onPressed: _index < count - 1 ? () => _goTo(_index + 1) : null,
             ),
@@ -109,7 +146,7 @@ class _CardFace extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    isBack ? 'Answer' : 'Question',
+                    isBack ? 'ANSWER' : 'QUESTION',
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
                           color: isBack
                               ? colors.onTertiaryContainer

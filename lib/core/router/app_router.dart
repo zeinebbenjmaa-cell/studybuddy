@@ -38,6 +38,11 @@ GoRouter createAppRouter({
       return null;
     },
     routes: [
+      // The bare address opens Home (or sign-in, via the redirect above).
+      GoRoute(
+        path: '/',
+        redirect: (context, state) => AppRoutes.subjects,
+      ),
       GoRoute(
         path: AppRoutes.login,
         builder: (context, state) => const LoginPage(),

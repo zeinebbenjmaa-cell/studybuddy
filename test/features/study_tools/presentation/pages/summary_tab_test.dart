@@ -108,7 +108,9 @@ void main() {
       longNote,
     );
 
-    expect(find.text('• First point'), findsOneWidget);
+    // Each saved "• point" line is shown as its own bullet.
+    expect(find.text('First point'), findsOneWidget);
+    expect(find.text('1 key point'), findsOneWidget);
     expect(find.textContaining('01/03/2026'), findsOneWidget);
     expect(find.text('Regenerate'), findsOneWidget);
     expect(find.text('Your note changed since this summary'), findsOneWidget);

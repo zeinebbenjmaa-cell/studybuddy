@@ -17,6 +17,7 @@ class NoteTile extends StatelessWidget {
     final preview = note.content.split('\n').take(2).join('\n');
     final updatedAt = note.updatedAt;
     return Card(
+      color: colors.surfaceContainerLowest,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
