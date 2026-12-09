@@ -125,25 +125,30 @@ class SubjectsView extends StatelessWidget {
             actionLabel: 'Create your first subject',
             onAction: () => _create(context),
           ),
-        SubjectsStatus.success => ListView(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 96),
-            children: [
-              for (final subject in state.subjects) ...[
-                SubjectTile(
-                  subject: subject,
-                  onTap: () => context.push(
-                    AppRoutes.subjectNotesPath(subject.id),
-                    extra: subject.name,
-                  ),
-                  onRename: () => _rename(context, subject),
-                  onDelete: () => _delete(context, subject),
-                  onPickCover: () => _pickCover(context, subject),
-                  onRemoveCover: () =>
-                      context.read<SubjectsCubit>().setCover(subject.id, null),
+        SubjectsStatus.success => GridView.builder(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 96),
+            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 260,
+              mainAxisExtent: 160,
+              mainAxisSpacing: 14,
+              crossAxisSpacing: 14,
+            ),
+            itemCount: state.subjects.length,
+            itemBuilder: (context, index) {
+              final subject = state.subjects[index];
+              return SubjectTile(
+                subject: subject,
+                onTap: () => context.push(
+                  AppRoutes.subjectNotesPath(subject.id),
+                  extra: subject.name,
                 ),
-                const SizedBox(height: 10),
-              ],
-            ],
+                onRename: () => _rename(context, subject),
+                onDelete: () => _delete(context, subject),
+                onPickCover: () => _pickCover(context, subject),
+                onRemoveCover: () =>
+                    context.read<SubjectsCubit>().setCover(subject.id, null),
+              );
+            },
           ),
       },
     );

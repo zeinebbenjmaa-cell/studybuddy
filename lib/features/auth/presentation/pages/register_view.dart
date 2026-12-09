@@ -8,7 +8,7 @@ import '../../../../core/widgets/show_message.dart';
 import '../cubit/register_cubit.dart';
 import '../cubit/register_state.dart';
 import '../widgets/auth_footer_link.dart';
-import '../widgets/field_label.dart';
+import '../../../../core/widgets/field_label.dart';
 import '../widgets/loading_button.dart';
 import '../widgets/password_field.dart';
 

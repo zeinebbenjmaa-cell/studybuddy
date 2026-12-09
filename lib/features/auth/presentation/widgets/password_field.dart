@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'field_label.dart';
+import '../../../../core/widgets/field_label.dart';
 
 /// Password input with its label above and a show/hide toggle (purely
 /// visual state).
